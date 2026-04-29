@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borigaram Agriculture Technical College Portal</title>
+  <style>
+    :root {
+      --ink: #17221c;
+      --muted: #607068;
+      --line: #d7ded8;
+      --paper: #fbfcf8;
+      --panel: #ffffff;
+      --field: #f4f7f2;
+      --green: #236b45;
+      --green-2: #1d8a57;
+      --blue: #245e91;
+      --yellow: #c8901d;
+      --red: #b84335;
+      --shadow: 0 16px 38px rgba(25, 42, 31, .12);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(244, 247, 242, .96), rgba(232, 239, 233, .96)),
+        repeating-linear-gradient(90deg, rgba(35,107,69,.06) 0 1px, transparent 1px 80px);
+      color: var(--ink);
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: .72rem .95rem;
+      cursor: pointer;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    button:hover { filter: brightness(1.04); transform: translateY(-1px); }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(36, 94, 145, .28);
+      outline-offset: 2px;
+    }
+
+    .ghost { background: #e7eee8; color: var(--ink); }
+    .blue { background: var(--blue); }
+    .yellow { background: var(--yellow); color: #1f1805; }
+    .red { background: var(--red); }
+    .small { padding: .45rem .65rem; font-size: .84rem; }
+
+    .app {
+      display: grid;
+      grid-template-columns: 282px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      background: #102018;
+      color: #e9f3e7;
+      padding: 1.1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: .75rem;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      margin-bottom: 1rem;
+    }
+
+    .crest {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, #e5b53f, #2f8a54, #245e91, #e5b53f);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.85);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.16;
+    }
+
+    .brand p {
+      margin: .18rem 0 0;
+      font-size: .78rem;
+      color: #bdd0c4;
+    }
+
+    nav {
+      display: grid;
+      gap: .35rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: .58rem;
+      background: transparent;
+      color: #dbe9df;
+      text-align: left;
+      font-weight: 700;
+      padding: .72rem .78rem;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: rgba(255,255,255,.1);
+      transform: none;
+      filter: none;
+    }
+
+    .nav-icon {
+      width: 1.25rem;
+      text-align: center;
+      opacity: .9;
+    }
+
+    .side-note {
+      margin-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,.14);
+      padding-top: 1rem;
+      color: #bdd0c4;
+      font-size: .84rem;
+      line-height: 1.45;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(.9rem, 2vw, 1.6rem);
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+    }
+
+    .topbar p {
+      margin: .2rem 0 0;
+      color: var(--muted);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .45rem .8rem .45rem .45rem;
+      box-shadow: 0 8px 24px rgba(20, 45, 29, .08);
+      min-width: max-content;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #245e91, #2f8a54 56%, #d5a12a);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      overflow: hidden;
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card h3 {
+      margin: 0 0 .7rem;
+      font-size: 1.03rem;
+    }
+
+    .stat {
+      display: grid;
+      gap: .2rem;
+    }
+
+    .stat b {
+      font-size: 1.65rem;
+      line-height: 1;
+    }
+
+    .stat span, .muted {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    label {
+      display: grid;
+      gap: .35rem;
+      color: #314139;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5ce;
+      background: var(--field);
+      border-radius: 7px;
+      padding: .72rem .8rem;
+      color: var(--ink);
+    }
+
+    textarea { min-height: 108px; resize: vertical; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .8rem;
+      margin-bottom: .8rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      align-items: end;
+      margin: .8rem 0 1rem;
+    }
+
+    .toolbar label { min-width: 190px; flex: 1; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    th, td {
+      padding: .72rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: .9rem;
+    }
+
+    th {
+      background: #e8f0e8;
+      color: #29382f;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      border-radius: 999px;
+      padding: .22rem .55rem;
+      background: #e8f0e8;
+      color: #24372c;
+      font-size: .78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.ok { background: #dcefe2; color: #115b32; }
+    .pill.warn { background: #fbefd0; color: #6d4a06; }
+    .pill.bad { background: #f7dedb; color: #7b241b; }
+    .pill.info { background: #dce9f5; color: #1e4f7a; }
+
+    .portal-login {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 370px);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .hero {
+      min-height: 430px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(15, 31, 23, .88), rgba(15, 31, 23, .48)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='620' viewBox='0 0 900 620'%3E%3Crect width='900' height='620' fill='%238ab174'/%3E%3Cpath d='M0 490 C150 430 225 520 360 470 S660 420 900 485 V620 H0Z' fill='%233d7e49'/%3E%3Cpath d='M0 390 C180 340 280 425 470 365 S720 330 900 390 V620 H0Z' fill='%23d6a842' opacity='.9'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.38' stroke-width='4'%3E%3Cpath d='M90 560 C190 500 270 470 360 425'/%3E%3Cpath d='M225 585 C310 510 405 465 540 410'/%3E%3Cpath d='M420 586 C500 515 615 470 780 420'/%3E%3C/g%3E%3Ccircle cx='720' cy='115' r='64' fill='%23f2ce54'/%3E%3Cpath d='M150 260 l60 -115 60 115Z' fill='%23edf2e6'/%3E%3Cpath d='M205 260 l72 -150 78 150Z' fill='%23f7faf3'/%3E%3Crect x='125' y='258' width='270' height='112' fill='%23824836'/%3E%3Crect x='168' y='296' width='48' height='74' fill='%23245e91'/%3E%3Crect x='248' y='300' width='92' height='38' fill='%23f3d77a'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero h2 {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.1rem);
+      line-height: .96;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: .9rem 0 0;
+      color: #e6efe7;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .login-card {
+      display: grid;
+      align-content: center;
+      gap: 1rem;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .35rem;
+      padding: .25rem;
+      background: #e8f0e8;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .segmented button {
+      background: transparent;
+      color: #2c3a32;
+      padding: .58rem;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      box-shadow: 0 5px 12px rgba(38, 58, 44, .12);
+    }
+
+    .notice {
+      border-left: 4px solid var(--blue);
+      background: #edf5fb;
+      padding: .8rem;
+      border-radius: 0 7px 7px 0;
+      color: #244259;
+    }
+
+    .module-list, .announcement-list, .boriso-grid {
+      display: grid;
+      gap: .75rem;
+    }
+
+    .module {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: .85rem;
+      background: #fbfdf9;
+    }
+
+    .module strong { display: block; }
+    .module p { margin: .25rem 0 0; color: var(--muted); }
+
+    .profile-card {
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: .8rem;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: .75rem;
+      background: #fbfdf9;
+    }
+
+    .photo {
+      width: 76px;
+      height: 76px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #d9e9dc, #a9c9b5);
+      display: grid;
+      place-items: center;
+      color: #28523b;
+      font-weight: 900;
+      overflow: hidden;
+    }
+
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .print-area {
+      border: 2px dashed #9eb1a3;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .prompt-box {
+      white-space: pre-wrap;
+      background: #111f18;
+      color: #e7f1e8;
+      border-radius: 8px;
+      padding: 1rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      max-width: 420px;
+      background: #13251b;
+      color: #fff;
+      padding: .9rem 1rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      transform: translateY(150%);
+      transition: transform .2s ease;
+      z-index: 10;
+    }
+
+    .toast.show { transform: translateY(0); }
+
+    @media (min-width: 1181px) {
+      .nav-btn { min-height: 48px; }
+    }
+
+    @media (max-width: 1180px) {
+      .app { grid-template-columns: 1fr; }
+      aside {
+        position: static;
+        height: auto;
+        padding: .9rem;
+      }
+      .brand {
+        grid-template-columns: 42px minmax(0, 1fr);
+        margin-bottom: .75rem;
+        padding-bottom: .75rem;
+      }
+      .crest {
+        width: 42px;
+        height: 42px;
+        font-size: .86rem;
+      }
+      nav {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: .45rem;
+      }
+      .nav-btn {
+        justify-content: center;
+        min-height: 44px;
+        padding: .6rem .5rem;
+        font-size: .9rem;
+      }
+      .side-note {
+        margin-top: .8rem;
+        padding-top: .8rem;
+      }
+      .grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .portal-login { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
+      .hero { min-height: 390px; }
+    }
+
+    @media (max-width: 860px) {
+      .portal-login,
+      .grid.cols-2,
+      .grid.cols-3,
+      .grid.cols-4,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .user-chip {
+        width: 100%;
+        border-radius: 8px;
+      }
+      .hero {
+        min-height: 330px;
+        padding: 1.1rem;
+      }
+      .hero h2 {
+        font-size: clamp(2rem, 9vw, 3.1rem);
+        line-height: 1;
+      }
+      .hero p { font-size: .98rem; }
+      .module { flex-direction: column; }
+      .segmented { grid-template-columns: 1fr; }
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .toolbar label { min-width: 0; }
+      th, td {
+        padding: .62rem;
+        font-size: .84rem;
+      }
+    }
+
+    @media (max-width: 620px) {
+      aside {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding: .7rem .7rem .6rem;
+        box-shadow: 0 12px 24px rgba(0,0,0,.14);
+      }
+      .brand {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: .55rem;
+      }
+      .brand h1 { font-size: .92rem; }
+      .brand p { display: none; }
+      .crest {
+        width: 38px;
+        height: 38px;
+        font-size: .78rem;
+      }
+      nav {
+        display: flex;
+        overflow-x: auto;
+        gap: .45rem;
+        padding-bottom: .25rem;
+        scrollbar-width: thin;
+        scroll-snap-type: x proximity;
+      }
+      .nav-btn {
+        flex: 0 0 auto;
+        min-height: 40px;
+        min-width: 116px;
+        justify-content: flex-start;
+        scroll-snap-align: start;
+      }
+      .side-note { display: none; }
+      main { padding: .75rem; }
+      .topbar h2 { font-size: 1.45rem; }
+      .topbar p { font-size: .92rem; }
+      .card { padding: .85rem; }
+      .hero {
+        min-height: 280px;
+        border-radius: 7px;
+      }
+      .hero h2 { font-size: clamp(1.85rem, 12vw, 2.45rem); }
+      .login-card { align-content: start; }
+      .profile-card {
+        grid-template-columns: 64px minmax(0, 1fr);
+      }
+      .photo {
+        width: 58px;
+        height: 58px;
+      }
+      button {
+        width: 100%;
+        min-height: 44px;
+      }
+      .module button,
+      .toolbar button,
+      .segmented button,
+      .nav-btn,
+      .small {
+        width: auto;
+      }
+      .small { min-height: 36px; }
+      input, select, textarea {
+        min-height: 44px;
+      }
+      .table-wrap {
+        margin-inline: -.2rem;
+        border: 1px solid var(--line);
+      }
+      table { min-width: 680px; }
+      .toast {
+        left: .75rem;
+        right: .75rem;
+        bottom: .75rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .nav-btn {
+        min-width: 104px;
+        font-size: .84rem;
+      }
+      .nav-icon { width: 1rem; }
+      .hero p { font-size: .92rem; }
+      table { min-width: 620px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      aside, .topbar, .toolbar, .no-print, button { display: none !important; }
+      .app { display: block; }
+      main { padding: 0; }
+      .section { display: none !important; }
+      #finance.section { display: block !important; }
+      .card { box-shadow: none; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="crest">BATC</div>
+        <div>
+          <h1>Borigaram Agriculture Technical College</h1>
+          <p>Academic, finance and student services portal</p>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="side-note">
+        Demo accounts use student registration numbers or staff emails as usernames. Password reset is simulated from the login screen.
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Portal Login</h2>
+          <p id="pageSubtitle">A complete front-end prototype for BATC operations.</p>
+        </div>
+        <div class="user-chip">
+          <div class="avatar" id="currentAvatar">BA</div>
+          <div>
+            <strong id="currentUser">Guest</strong><br>
+            <span class="muted" id="currentRole">Not signed in</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="login" class="section active">
+        <div class="portal-login">
+          <div class="hero">
+            <h2>College portal for learning, finance and admissions.</h2>
+            <p>Manage 250 student records across Agriculture Production, Horticulture, and Animal Health and Production, with dedicated dashboards for students, tutors, finance, clearance, admissions, BORISO and administration.</p>
+          </div>
+          <div class="card login-card">
+            <div>
+              <h3>Sign in</h3>
+              <p class="muted">Choose a portal type, then use the sample credentials shown below.</p>
+            </div>
+            <div class="segmented" id="loginType">
+              <button class="active" data-type="student">Student</button>
+              <button data-type="staff">Staff</button>
+              <button data-type="applicant">Applicant</button>
+            </div>
+            <label>Username
+              <input id="username" value="NS2848/0080/2021">
+            </label>
+            <label>Password
+              <input id="password" type="password" value="student123">
+            </label>
+            <button onclick="signIn()">Sign in</button>
+            <button class="ghost" onclick="resetPassword()">Create new password</button>
+            <div class="notice" id="credentialHint"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dashboard" class="section">
+        <div class="grid cols-4">
+          <div class="card stat"><span>Total students</span><b id="statStudents">250</b><span>Minimum operational capacity</span></div>
+          <div class="card stat"><span>Tutors/Lecturers</span><b>17</b><span>Including examination and admission officers</span></div>
+          <div class="card stat"><span>Courses</span><b>3</b><span>CAP, HOT and CAHP/DAHP programs</span></div>
+          <div class="card stat"><span>Applications</span><b id="statApplications">0</b><span>New student admission accounts</span></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:1rem">
+          <div class="card">
+            <h3>Course distribution</h3>
+            <div id="courseStats" class="module-list"></div>
+          </div>
+          <div class="card">
+            <h3>Role access summary</h3>
+            <div class="module-list">
+              <div class="module"><div><strong>Students</strong><p>View coursework, final results, e-learning, fees, tickets, announcements and profile photos.</p></div><span class="pill info">Front end</span></div>
+              <div class="module"><div><strong>Tutors</strong><p>Register modules, upload theory/practical CATs, assignments, reports, quizzes and final semester results.</p></div><span class="pill ok">Backend</span></div>
+              <div class="module"><div><strong>Accountant/Admin</strong><p>Confirm fees, hide results for debtors and manage tickets.</p></div><span class="pill warn">Finance</span></div>
+              <div class="module"><div><strong>BORISO President</strong><p>Updates the student organization cabinet.</p></div><span class="pill ok">Portal</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="students" class="section">
+        <div class="card">
+          <h3>Student Registry</h3>
+          <div class="toolbar">
+            <label>Search student
+              <input id="studentSearch" placeholder="Name, registration number or course" oninput="renderStudents()">
+            </label>
+            <label>Course
+              <select id="courseFilter" onchange="renderStudents()">
+                <option value="">All courses</option>
+              </select>
+            </label>
+            <label>Level/Class
+              <select id="levelFilter" onchange="renderStudents()">
+                <option value="">All classes</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Registration</th><th>Course</th><th>Class</th><th>Fees</th><th>Results</th></tr></thead>
+              <tbody id="studentRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="coursework" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Coursework Upload</h3>
+            <div class="form-row">
+              <label>Module
+                <select id="marksModule"></select>
+              </label>
+              <label>Assessment
+                <select id="marksAssessment">
+                  <option>CAT 1</option><option>CAT 2</option><option>CAT 3</option>
+                  <option>Assignment</option><option>Report</option><option>Quiz</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Mode
+                <select id="marksMode"><option>Theory</option><option>Practical</option></select>
+              </label>
+              <label>Student
+                <select id="marksStudent"></select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Marks
+                <input id="marksValue" type="number" min="0" max="100" value="78">
+              </label>
+              <label>Status
+                <select id="marksLocked"><option value="open">Editable until final results</option><option value="final">Final semester uploaded</option></select>
+              </label>
+            </div>
+            <button onclick="saveMark()">Upload or update marks</button>
+          </div>
+          <div class="card">
+            <h3>Final Semester Results</h3>
+            <div class="form-row">
+              <label>Student
+                <select id="finalStudent"></select>
+              </label>
+              <label>Grade
+                <select id="finalGrade"><option>A</option><option>B+</option><option>B</option><option>C</option><option>D</option><option>F</option></select>
+              </label>
+            </div>
+            <label>Examination officer note
+              <textarea id="finalNote">Approved by examination officer after moderation.</textarea>
+            </label>
+            <div style="margin-top:.8rem">
+              <button class="blue" onclick="uploadFinal()">Upload final result</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h3>Recent Marks</h3>
+          <div class="table-wrap"><table><thead><tr><th>Student</th><th>Module</th><th>Assessment</th><th>Mode</th><th>Marks</th><th>Status</th></tr></thead><tbody id="marksRows"></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="finance" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Fee Management</h3>
+            <p class="muted">Accountant and admin manually confirm meals, accommodation, BORISO and examination fees.</p>
+            <div class="form-row">
+              <label>Student
+                <select id="feeStudent" onchange="renderFeePanel()"></select>
+              </label>
+              <label>Payment item
+                <select id="feeItem">
+                  <option value="meals">Meals and accommodation</option>
+                  <option value="boriso">BORISO fee</option>
+                  <option value="exam">Examination fee</option>
+                </select>
+              </label>
+            </div>
+            <button onclick="confirmFee()">Confirm payment</button>
+            <button class="red" onclick="hideResultsForDebt()">Hide debtor results</button>
+            <div id="feePanel" style="margin-top:1rem"></div>
+          </div>
+          <div class="card">
+            <h3>Examination Ticket</h3>
+            <div class="print-area" id="ticketArea"></div>
+            <div style="margin-top:.8rem" class="no-print">
+              <button class="blue" onclick="printTicket()">Print ticket</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="elearning" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Module Registration</h3>
+            <div class="form-row">
+              <label>Module name
+                <input id="moduleName" value="Soil Fertility and Crop Nutrition">
+              </label>
+              <label>Class
+                <select id="moduleClass"></select>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Tutor
+                <select id="moduleTutor"></select>
+              </label>
+              <label>Semester
+                <select id="moduleSemester"><option>Semester 1</option><option>Semester 2</option></select>
+              </label>
+            </div>
+            <button onclick="registerModule()">Register module</button>
+          </div>
+          <div class="card">
+            <h3>Online Test</h3>
+            <label>Question for aptitude or online test
+              <textarea id="testQuestion">Explain three soil conservation practices suitable for smallholder farms.</textarea>
+            </label>
+            <div style="margin-top:.8rem">
+              <button class="blue" onclick="publishTest()">Publish test</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h3>Active Modules</h3>
+          <div id="moduleList" class="module-list"></div>
+        </div>
+      </section>
+
+      <section id="boriso" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>BORISO Cabinet</h3>
+            <div id="borisoList" class="boriso-grid"></div>
+          </div>
+          <div class="card">
+            <h3>President Cabinet Update</h3>
+            <div class="form-row">
+              <label>Name
+                <input id="cabinetName" value="Amina John">
+              </label>
+              <label>Registration number
+                <input id="cabinetReg" value="NS2848/0080/2021">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Position
+                <select id="cabinetPosition">
+                  <option>President</option><option>Vice President</option><option>Prime Minister</option>
+                  <option>Minister</option><option>Speaker</option><option>Member of Parliament</option>
+                </select>
+              </label>
+              <label>Contact
+                <input id="cabinetContact" value="+255 700 000 000">
+              </label>
+            </div>
+            <label>Passport photo
+              <input id="cabinetPhoto" type="file" accept="image/*">
+            </label>
+            <div style="margin-top:.8rem">
+              <button onclick="updateCabinet()">Save cabinet member</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="admissions" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>New Student Application</h3>
+            <div class="form-row">
+              <label>Full name
+                <input id="appName" value="New Applicant">
+              </label>
+              <label>Email
+                <input id="appEmail" type="email" value="applicant@example.com">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Course applied for
+                <select id="appCourse"></select>
+              </label>
+              <label>Previous school
+                <input id="appSchool" value="Borigaram Secondary School">
+              </label>
+            </div>
+            <label>Personal and academic information
+              <textarea id="appInfo">Attach scanned application form, academic certificates, birth certificate and any other necessary documents.</textarea>
+            </label>
+            <div class="form-row">
+              <label>Filled application form
+                <input id="appForm" type="file">
+              </label>
+              <label>Certificates and documents
+                <input id="appDocs" type="file" multiple>
+              </label>
+            </div>
+            <button onclick="submitApplication()">Submit application</button>
+            <button class="ghost" onclick="downloadApplicationForm()">Download application form</button>
+          </div>
+          <div class="card">
+            <h3>Admission Officer Backend</h3>
+            <div id="applicationList" class="module-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="announcements" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Publish Announcement</h3>
+            <div class="form-row">
+              <label>Category
+                <select id="announcementCategory">
+                  <option>Special Event</option><option>Daily Activity</option><option>Lesson Timetable</option>
+                  <option>FPT Timetable</option><option>Exam Timetable</option><option>Social Event</option>
+                </select>
+              </label>
+              <label>Attachment
+                <input id="announcementFile" type="file">
+              </label>
+            </div>
+            <label>Message
+              <textarea id="announcementText">FPT timetable for next week is now available.</textarea>
+            </label>
+            <div style="margin-top:.8rem">
+              <button onclick="publishAnnouncement()">Publish</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Announcements</h3>
+            <div id="announcementList" class="announcement-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="emailaccounts" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Create Tutor/Staff Account</h3>
+            <p class="muted">Launch mode: admin can create staff login accounts using any active email, such as Gmail, Yahoo, Outlook, or a company email. Later you can switch to @borigaram.ac.tz.</p>
+            <div class="form-row"><label>Full name<input id="newStaffName" value="Sevin Kagisa"></label><label>Active email address<input id="newStaffEmail" type="email" value="kagisa@gmail.com"></label></div>
+            <div class="form-row"><label>Role<select id="newStaffRole"><option value="tutor">Tutor/Lecturer</option><option value="examination_officer">Examination Officer</option><option value="admission_officer">Admission Officer</option><option value="accountant">Accountant</option><option value="clearance_manager">Student Clearance Manager</option><option value="admin">Administrator</option></select></label><label>Temporary password<input id="newStaffPassword" value="Staff@12345"></label></div>
+            <label>Phone/contact<input id="newStaffPhone" value="+255 700 000 000"></label>
+            <div style="margin-top:.8rem"><button onclick="createStaffEmailAccount()">Create staff email account</button><button class="ghost" onclick="loadEmailAccounts()">Refresh email list</button></div>
+            <div class="notice" id="emailAccountNotice" style="margin-top:1rem">Backend endpoint: POST /api/admin/staff-email-accounts. Staff username will be the active email entered above.</div>
+          </div>
+          <div class="card"><h3>Created Staff Email Accounts</h3><div id="emailAccountList" class="module-list"><p class="muted">Sign in as admin, then refresh this list.</p></div></div>
+        </div>
+      </section>
+
+      <section id="profiles" class="section">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Student Profile Photo</h3>
+            <div class="profile-card">
+              <div class="photo" id="studentPhotoPreview">ST</div>
+              <div>
+                <strong id="profileStudentName">Student account</strong>
+                <p class="muted">Students can upload or update passport-size pictures.</p>
+              </div>
+            </div>
+            <label style="margin-top:.8rem">Passport photo
+              <input id="studentPhotoInput" type="file" accept="image/*" onchange="previewPhoto(event, 'studentPhotoPreview')">
+            </label>
+          </div>
+          <div class="card">
+            <h3>Staff Profile</h3>
+            <div class="form-row">
+              <label>Name
+                <input id="staffName" value="Dr. Grace Mrema">
+              </label>
+              <label>Email
+                <input id="staffEmail" type="email" value="tutor1@borigaram.ac.tz">
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Contact
+                <input id="staffContact" value="+255 711 111 111">
+              </label>
+              <label>Passport photo
+                <input id="staffPhotoInput" type="file" accept="image/*">
+              </label>
+            </div>
+            <button onclick="saveStaffProfile()">Update staff profile</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompt" class="section">
+        <div class="card">
+          <h3>Development Prompt</h3>
+          <p class="muted">Use this prompt with a software developer or AI coding assistant to build the production system from this prototype.</p>
+          <div class="prompt-box" id="promptBox"></div>
+          <div style="margin-top:.8rem">
+            <button onclick="copyPrompt()">Copy prompt</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const courses = [
+      { name: "Agriculture Production", levels: ["CAP 1", "CAP 2", "DAP"], meals: 500000 },
+      { name: "Horticulture", levels: ["HOT 1", "HOT 2", "HOT 3"], meals: 500000 },
+      { name: "Animal Health and Production", levels: ["CAHP 1", "CAHP 2", "DAHP"], meals: 600000 }
+    ];
+    const navItems = [
+      ["login", "Sign in", "↪"],
+      ["dashboard", "Dashboard", "▦"],
+      ["students", "Students", "◉"],
+      ["coursework", "Coursework", "✎"],
+      ["finance", "Finance", "₮"],
+      ["elearning", "E-learning", "▣"],
+      ["boriso", "BORISO", "★"],
+      ["admissions", "Admissions", "+"],
+      ["announcements", "Announcements", "!"],
+      ["emailaccounts", "Staff Emails", "@"],
+      ["profiles", "Profiles", "◌"],
+      ["prompt", "Prompt", "{}"]
+    ];
+    const tutors = Array.from({ length: 17 }, (_, i) => ({
+      name: ["Dr.", "Mr.", "Ms.", "Eng."][i % 4] + " " + ["Grace Mrema", "John Lema", "Asha Kato", "Peter Mushi", "Mary James", "Joseph Paulo"][i % 6],
+      email: `tutor${i + 1}@borigaram.ac.tz`,
+      contact: `+255 71${i} ${String(100000 + i * 437).slice(0,6)}`
+    }));
+    const staffAccounts = [
+      ...tutors.map((t, i) => ({ ...t, role: i === 0 ? "Examination Officer" : i === 1 ? "Admission Officer" : "Tutor" })),
+      { name: "Accountant", email: "accountant@borigaram.ac.tz", role: "Accountant", contact: "+255 755 222 222" },
+      { name: "Clearance Manager", email: "clearance@borigaram.ac.tz", role: "Student Clearance Manager", contact: "+255 755 333 333" },
+      { name: "Admin", email: "admin@borigaram.ac.tz", role: "Administrator", contact: "+255 755 444 444" }
+    ];
+    const names = ["Amina John", "Baraka Elias", "Catherine Paulo", "Daudi Charles", "Esther Msuya", "Faraja Ally", "George Martin", "Halima Said", "Isaac Joseph", "Janeth Moses", "Kelvin Peter", "Lilian Francis", "Mariam Juma", "Neema Simon", "Omari Rajabu", "Paulina David", "Rehema Michael", "Salum Hassan", "Tumaini Adam", "Zawadi Thomas"];
+    const registrations = ["NS2848/0080/2021", "NEQ2023001422/2019", "NP2211/0027/2019"];
+    let currentUser = null;
+    let currentLoginType = "student";
+    let marks = [];
+    let applications = [];
+    let modules = [
+      { name: "Crop Production Principles", className: "CAP 1", tutor: "tutor1@borigaram.ac.tz", semester: "Semester 1", test: "Aptitude test ready" },
+      { name: "Vegetable Nursery Management", className: "HOT 2", tutor: "tutor4@borigaram.ac.tz", semester: "Semester 2", test: "No test published" },
+      { name: "Animal Anatomy and Physiology", className: "CAHP 1", tutor: "tutor7@borigaram.ac.tz", semester: "Semester 1", test: "Online test ready" }
+    ];
+    let boriso = [
+      { name: "Amina John", reg: "NS2848/0080/2021", position: "President", contact: "+255 700 000 001" },
+      { name: "Baraka Elias", reg: "NEQ2023001422/2019", position: "Vice President", contact: "+255 700 000 002" },
+      { name: "Catherine Paulo", reg: "NP2211/0027/2019", position: "Prime Minister", contact: "+255 700 000 003" },
+      { name: "Daudi Charles", reg: "NS2848/0114/2021", position: "Speaker", contact: "+255 700 000 004" }
+    ];
+    let announcements = [
+      { category: "Exam Timetable", text: "End semester examination timetable has been uploaded for all classes.", date: "2026-04-29" },
+      { category: "Daily Activity", text: "Morning farm practical session begins at 7:30 AM.", date: "2026-04-29" }
+    ];
+
+    const students = Array.from({ length: 250 }, (_, i) => {
+      const course = courses[i % courses.length];
+      const level = course.levels[Math.floor(i / courses.length) % course.levels.length];
+      let reg;
+      if (i < registrations.length) reg = registrations[i];
+      else if (i % 3 === 0) reg = `NS2848/${String(80 + i).padStart(4, "0")}/2021`;
+      else if (i % 3 === 1) reg = `NEQ2023${String(1422 + i).padStart(6, "0")}/2019`;
+      else reg = `NP2211/${String(27 + i).padStart(4, "0")}/2019`;
+      return {
+        id: i + 1,
+        name: names[i % names.length] + " " + String.fromCharCode(65 + (i % 26)) + ".",
+        reg,
+        course: course.name,
+        level,
+        fees: { meals: i % 5 !== 0, boriso: i % 7 !== 0, exam: i % 6 !== 0 },
+        resultsHidden: i % 5 === 0,
+        final: i % 4 === 0 ? "B+" : "",
+        photo: ""
+      };
+    });
+
+    function money(n) {
+      return "Tsh. " + n.toLocaleString("en-US");
+    }
+
+    function feeRequired(student) {
+      const course = courses.find(c => c.name === student.course);
+      return { meals: course.meals, boriso: 10000, exam: 100000 };
+    }
+
+    function feeComplete(student) {
+      return student.fees.meals && student.fees.boriso && student.fees.exam;
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+
+    function buildNav() {
+      const nav = document.getElementById("nav");
+      nav.innerHTML = navItems.map(([id, label, icon]) => `<button class="nav-btn ${id === "login" ? "active" : ""}" data-section="${id}"><span class="nav-icon">${icon}</span>${label}</button>`).join("");
+      nav.addEventListener("click", e => {
+        const btn = e.target.closest("button[data-section]");
+        if (!btn) return;
+        showSection(btn.dataset.section);
+      });
+    }
+
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === id));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.section === id));
+      const item = navItems.find(n => n[0] === id);
+      document.getElementById("pageTitle").textContent = item ? item[1] : "Portal";
+      const subtitles = {
+        login: "Access student, staff and applicant accounts.",
+        dashboard: "Operational overview for BATC.",
+        students: "Front-end student records for 250 learners.",
+        coursework: "Tutor dashboard for coursework and final result uploads.",
+        finance: "Manual fee confirmation, result visibility and examination tickets.",
+        elearning: "Tutor-managed modules and online tests.",
+        boriso: "Student organization leadership records.",
+        admissions: "Application account, document upload and admission decisions.",
+        announcements: "Admin-managed events and timetables.",
+        emailaccounts: "Admin creates staff login emails using @borigaram.ac.tz.",
+        profiles: "Passport photos and profile updates.",
+        prompt: "Production build prompt generated from the requirements."
+      };
+      document.getElementById("pageSubtitle").textContent = subtitles[id] || "";
+    }
+
+    function setLoginType(type) {
+      currentLoginType = type;
+      document.querySelectorAll("#loginType button").forEach(b => b.classList.toggle("active", b.dataset.type === type));
+      const username = document.getElementById("username");
+      const hint = document.getElementById("credentialHint");
+      if (type === "student") {
+        username.value = "NS2848/0080/2021";
+        hint.textContent = "Student username format examples: NS2848/0080/2021, NEQ2023001422/2019, NP2211/0027/2019. Password: student123.";
+      } else if (type === "staff") {
+        username.value = "tutor1@borigaram.ac.tz";
+        hint.textContent = "Staff usernames are emails. Try tutor1@borigaram.ac.tz, accountant@borigaram.ac.tz, clearance@borigaram.ac.tz or admin@borigaram.ac.tz. Password: staff123.";
+      } else {
+        username.value = "applicant@example.com";
+        hint.textContent = "Applicant accounts are created from the admissions form. Password reset and approval emails are simulated in this prototype.";
+      }
+    }
+
+    function signIn() {
+      const username = document.getElementById("username").value.trim();
+      if (currentLoginType === "student") {
+        const student = students.find(s => s.reg.toLowerCase() === username.toLowerCase());
+        if (!student) return showToast("Student registration number was not found.");
+        currentUser = { name: student.name, role: "Student", key: student.reg };
+      } else if (currentLoginType === "staff") {
+        const staff = staffAccounts.find(s => s.email.toLowerCase() === username.toLowerCase());
+        if (!staff) return showToast("Staff email was not found.");
+        currentUser = { name: staff.name, role: staff.role, key: staff.email };
+      } else {
+        currentUser = { name: "Applicant", role: "Application account", key: username };
+      }
+      updateUserChip();
+      showSection("dashboard");
+      showToast("Signed in successfully.");
+    }
+
+    function resetPassword() {
+      showToast("Password reset link created. In production, this would be emailed or sent by SMS.");
+    }
+
+    function updateUserChip() {
+      const name = currentUser ? currentUser.name : "Guest";
+      const role = currentUser ? currentUser.role : "Not signed in";
+      document.getElementById("currentUser").textContent = name;
+      document.getElementById("currentRole").textContent = role;
+      document.getElementById("currentAvatar").textContent = name.split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
+    }
+
+    function renderFilters() {
+      document.getElementById("courseFilter").innerHTML = '<option value="">All courses</option>' + courses.map(c => `<option>${c.name}</option>`).join("");
+      const levels = courses.flatMap(c => c.levels);
+      document.getElementById("levelFilter").innerHTML = '<option value="">All classes</option>' + levels.map(l => `<option>${l}</option>`).join("");
+      document.getElementById("moduleClass").innerHTML = levels.map(l => `<option>${l}</option>`).join("");
+      document.getElementById("appCourse").innerHTML = courses.map(c => `<option>${c.name}</option>`).join("");
+      const studentOptions = students.map(s => `<option value="${s.id}">${s.name} - ${s.reg}</option>`).join("");
+      ["marksStudent", "finalStudent", "feeStudent"].forEach(id => document.getElementById(id).innerHTML = studentOptions);
+      document.getElementById("moduleTutor").innerHTML = tutors.map(t => `<option value="${t.email}">${t.name} (${t.email})</option>`).join("");
+    }
+
+    function renderDashboard() {
+      document.getElementById("statApplications").textContent = applications.length;
+      document.getElementById("courseStats").innerHTML = courses.map(c => {
+        const count = students.filter(s => s.course === c.name).length;
+        return `<div class="module"><div><strong>${c.name}</strong><p>${c.levels.join(", ")}. Meals and accommodation: ${money(c.meals)}.</p></div><span class="pill info">${count} students</span></div>`;
+      }).join("");
+    }
+
+    function renderStudents() {
+      const q = document.getElementById("studentSearch").value.toLowerCase();
+      const course = document.getElementById("courseFilter").value;
+      const level = document.getElementById("levelFilter").value;
+      const filtered = students.filter(s => {
+        const matchesQ = [s.name, s.reg, s.course, s.level].join(" ").toLowerCase().includes(q);
+        return matchesQ && (!course || s.course === course) && (!level || s.level === level);
+      }).slice(0, 80);
+      document.getElementById("studentRows").innerHTML = filtered.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.reg}</td>
+          <td>${s.course}</td>
+          <td><span class="pill">${s.level}</span></td>
+          <td>${feeComplete(s) ? '<span class="pill ok">Cleared</span>' : '<span class="pill warn">Has debt</span>'}</td>
+          <td>${s.resultsHidden ? '<span class="pill bad">Hidden</span>' : '<span class="pill ok">Visible</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderMarksSelectors() {
+      document.getElementById("marksModule").innerHTML = modules.map(m => `<option>${m.name} (${m.className})</option>`).join("");
+    }
+
+    function saveMark() {
+      const student = students.find(s => s.id === Number(document.getElementById("marksStudent").value));
+      const record = {
+        student: student.name,
+        module: document.getElementById("marksModule").value,
+        assessment: document.getElementById("marksAssessment").value,
+        mode: document.getElementById("marksMode").value,
+        value: Number(document.getElementById("marksValue").value),
+        locked: document.getElementById("marksLocked").value === "final"
+      };
+      marks.unshift(record);
+      renderMarks();
+      showToast("Coursework marks saved. Tutors can edit until final semester results are uploaded.");
+    }
+
+    function renderMarks() {
+      document.getElementById("marksRows").innerHTML = marks.slice(0, 12).map(m => `
+        <tr><td>${m.student}</td><td>${m.module}</td><td>${m.assessment}</td><td>${m.mode}</td><td>${m.value}</td><td>${m.locked ? '<span class="pill bad">Locked</span>' : '<span class="pill ok">Editable</span>'}</td></tr>
+      `).join("") || '<tr><td colspan="6" class="muted">No uploaded marks yet.</td></tr>';
+    }
+
+    function uploadFinal() {
+      const student = students.find(s => s.id === Number(document.getElementById("finalStudent").value));
+      student.final = document.getElementById("finalGrade").value;
+      marks.forEach(m => { if (m.student === student.name) m.locked = true; });
+      renderMarks();
+      renderStudents();
+      showToast("Final semester result uploaded by examination officer.");
+    }
+
+    function renderFeePanel() {
+      const student = students.find(s => s.id === Number(document.getElementById("feeStudent").value));
+      const fee = feeRequired(student);
+      const rows = Object.entries(fee).map(([key, amount]) => `
+        <div class="module">
+          <div><strong>${key === "meals" ? "Meals and accommodation" : key === "boriso" ? "BORISO fee" : "Examination fee"}</strong><p>Required: ${money(amount)}</p></div>
+          ${student.fees[key] ? '<span class="pill ok">Paid</span>' : '<span class="pill bad">Unpaid</span>'}
+        </div>
+      `).join("");
+      document.getElementById("feePanel").innerHTML = `<h3>${student.name}</h3><p class="muted">${student.reg} · ${student.course}</p>${rows}`;
+      document.getElementById("ticketArea").innerHTML = feeComplete(student) ? `
+        <h3>Borigaram Agriculture Technical College</h3>
+        <p><strong>Examination Ticket</strong></p>
+        <p>Name: ${student.name}</p>
+        <p>Registration number: ${student.reg}</p>
+        <p>Course: ${student.course}</p>
+        <p>Class: ${student.level}</p>
+        <p>Status: Cleared for examinations</p>
+      ` : `<h3>Examination Ticket</h3><p class="muted">Ticket unavailable until all fees are confirmed.</p>`;
+    }
+
+    function confirmFee() {
+      const student = students.find(s => s.id === Number(document.getElementById("feeStudent").value));
+      student.fees[document.getElementById("feeItem").value] = true;
+      if (feeComplete(student)) student.resultsHidden = false;
+      renderFeePanel();
+      renderStudents();
+      showToast("Payment confirmed manually.");
+    }
+
+    function hideResultsForDebt() {
+      const student = students.find(s => s.id === Number(document.getElementById("feeStudent").value));
+      if (!feeComplete(student)) {
+        student.resultsHidden = true;
+        renderFeePanel();
+        renderStudents();
+        showToast("Coursework and final results hidden because the student has debt.");
+      } else {
+        showToast("This student has no debt, so results remain visible.");
+      }
+    }
+
+    function printTicket() {
+      const student = students.find(s => s.id === Number(document.getElementById("feeStudent").value));
+      if (!feeComplete(student)) return showToast("Ticket cannot be printed before all fees are paid.");
+      window.print();
+    }
+
+    function registerModule() {
+      modules.unshift({
+        name: document.getElementById("moduleName").value,
+        className: document.getElementById("moduleClass").value,
+        tutor: document.getElementById("moduleTutor").value,
+        semester: document.getElementById("moduleSemester").value,
+        test: "No test published"
+      });
+      renderModules();
+      renderMarksSelectors();
+      showToast("Module registered. Students in that class are now visible to the tutor.");
+    }
+
+    function publishTest() {
+      if (!modules.length) return;
+      modules[0].test = "Online test published: " + document.getElementById("testQuestion").value.slice(0, 70) + "...";
+      renderModules();
+      showToast("Aptitude or online test published.");
+    }
+
+    function renderModules() {
+      document.getElementById("moduleList").innerHTML = modules.map(m => {
+        const count = students.filter(s => s.level === m.className).length;
+        return `<div class="module"><div><strong>${m.name}</strong><p>${m.className} · ${m.semester} · ${m.tutor}. ${count} registered students visible.</p><p>${m.test}</p></div><span class="pill info">${count}</span></div>`;
+      }).join("");
+    }
+
+    function renderBoriso() {
+      document.getElementById("borisoList").innerHTML = boriso.map(b => `
+        <div class="profile-card">
+          <div class="photo">${b.name.split(" ").map(p => p[0]).slice(0,2).join("")}</div>
+          <div><strong>${b.position}</strong><p>${b.name}</p><p class="muted">${b.reg} · ${b.contact}</p></div>
+        </div>
+      `).join("");
+    }
+
+    function updateCabinet() {
+      const member = {
+        name: document.getElementById("cabinetName").value,
+        reg: document.getElementById("cabinetReg").value,
+        position: document.getElementById("cabinetPosition").value,
+        contact: document.getElementById("cabinetContact").value
+      };
+      const existing = boriso.findIndex(b => b.position === member.position);
+      if (existing >= 0) boriso[existing] = member;
+      else boriso.push(member);
+      renderBoriso();
+      showToast("BORISO cabinet updated by president account.");
+    }
+
+    function submitApplication() {
+      const app = {
+        name: document.getElementById("appName").value,
+        email: document.getElementById("appEmail").value,
+        course: document.getElementById("appCourse").value,
+        school: document.getElementById("appSchool").value,
+        status: "Pending"
+      };
+      applications.unshift(app);
+      renderApplications();
+      renderDashboard();
+      showToast("Application submitted with scanned documents.");
+    }
+
+    function decideApplication(index, status) {
+      applications[index].status = status;
+      renderApplications();
+      showToast(`${status} email sent to ${applications[index].email}.`);
+    }
+
+    function renderApplications() {
+      document.getElementById("applicationList").innerHTML = applications.map((a, i) => `
+        <div class="module">
+          <div><strong>${a.name}</strong><p>${a.course} · ${a.school} · ${a.email}</p><span class="pill ${a.status === "Approved" ? "ok" : a.status === "Denied" ? "bad" : "warn"}">${a.status}</span></div>
+          <div>
+            <button class="small blue" onclick="decideApplication(${i}, 'Approved')">Approve</button>
+            <button class="small red" onclick="decideApplication(${i}, 'Denied')">Deny</button>
+          </div>
+        </div>
+      `).join("") || '<p class="muted">No applications yet.</p>';
+    }
+
+    function downloadApplicationForm() {
+      const blob = new Blob(["BORIGARAM AGRICULTURE TECHNICAL COLLEGE APPLICATION FORM\n\nFull name:\nCourse:\nAcademic information:\nParent/guardian:\nSignature:\n"], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "borigaram-application-form.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function publishAnnouncement() {
+      announcements.unshift({
+        category: document.getElementById("announcementCategory").value,
+        text: document.getElementById("announcementText").value,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      renderAnnouncements();
+      showToast("Announcement published by admin.");
+    }
+
+    function renderAnnouncements() {
+      document.getElementById("announcementList").innerHTML = announcements.map(a => `
+        <div class="module"><div><strong>${a.category}</strong><p>${a.text}</p><p class="muted">${a.date}</p></div><span class="pill info">Posted</span></div>
+      `).join("");
+    }
+
+    function previewPhoto(event, targetId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById(targetId).innerHTML = `<img src="${reader.result}" alt="Passport photo">`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveStaffProfile() {
+      showToast("Staff passport picture, name, email and contact updated.");
+    }
+
+    function buildPrompt() {
+      document.getElementById("promptBox").textContent = `Build a production-ready web application for Borigaram Agriculture Technical College with role-based portals for students, tutors/lecturers, accountant, student clearance manager, admission officer, BORISO president and admin.
+
+Core capacity and courses:
+- Support a minimum of 250 students.
+- Courses: Agriculture Production (CAP 1, CAP 2, DAP), Horticulture (HOT 1, HOT 2, HOT 3), Animal Health and Production (CAHP 1, CAHP 2, DAHP).
+- Staff: 17 tutors/lecturers, 1 accountant for finance, 1 student clearance manager, plus admin and special officer roles.
+
+Authentication:
+- Student usernames are registration numbers such as NS2848/0080/2021, NEQ2023001422/2019 and NP2211/0027/2019.
+- Staff usernames are emails.
+- All users can create memorable passwords and reset forgotten passwords securely.
+
+Academic results:
+- Tutors upload and edit coursework marks until final end semester results are released.
+- Coursework categories: CAT 1, CAT 2, CAT 3, assignments, reports and quizzes.
+- Each assessment must be separated into Theory and Practical marks per subject.
+- Examination officer, who is also a tutor, has a special backend dashboard for final semester result upload.
+
+Profiles:
+- Students, tutors and accountant can upload/update passport-size pictures.
+- Tutors and accountant can update names, emails and contacts.
+
+E-learning:
+- Tutors manage e-learning by module and class.
+- Tutors register modules for a semester.
+- Students registered for a module in that semester are visible to the tutor.
+- Support aptitude tests and online tests.
+
+Finance:
+- Accountant and admin manually confirm fees.
+- Agriculture Production and Horticulture fees: Tsh.500000 meals and accommodation, Tsh.10000 BORISO, Tsh.100000 examination.
+- Animal Health and Production fees: Tsh.600000 meals and accommodation, Tsh.10000 BORISO, Tsh.100000 examination.
+- Accountant/admin can hide coursework and final results for debtors.
+- Cleared students can print examination tickets containing name, registration number and course.
+
+BORISO:
+- Public student organization portal showing President, Vice President, Prime Minister, Ministers, Speaker and Members of Parliament.
+- Only the BORISO President has backend access to update cabinet records.
+- Cabinet fields: name, registration number, passport photo, position and contacts.
+
+Admissions:
+- New applicants create application accounts, fill personal and academic information, download a blank Borigaram application form, scan/upload the filled form, academic certificates, birth certificate and other required documents.
+- Admission officer and admin backend can approve or deny applications.
+- System sends approval/denial emails.
+- Admitted students can print joining instructions and medical forms uploaded by admission officer/admin.
+
+Announcements:
+- Admin manages announcements for special events, daily activities and uploaded timetables for lessons, FPT, exams and social events.
+
+Deliver the system with secure role-based access control, audit logs for financial and result changes, responsive dashboards, database schema, validations, backup strategy and reports.`;
+    }
+
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById("promptBox").textContent);
+      showToast("Development prompt copied.");
+    }
+
+
+    const API_BASE = window.location.origin;
+    let authToken = localStorage.getItem("batc_token") || "";
+    async function apiFetch(path, options = {}) {
+      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      if (authToken) headers.Authorization = "Bearer " + authToken;
+      const res = await fetch(API_BASE + path, { ...options, headers });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+    async function backendLogin(username, password) {
+      try {
+        const data = await apiFetch("/api/auth/login", { method: "POST", body: JSON.stringify({ username, password }) });
+        authToken = data.token; localStorage.setItem("batc_token", authToken); return data.user;
+      } catch (err) { console.warn("Backend login failed, using demo frontend mode:", err.message); return null; }
+    }
+    async function createStaffEmailAccount() {
+      try {
+        const payload = { full_name: newStaffName.value.trim(), email: newStaffEmail.value.trim().toLowerCase(), role: newStaffRole.value, phone: newStaffPhone.value.trim(), temporary_password: newStaffPassword.value };
+        const data = await apiFetch("/api/admin/staff-email-accounts", { method: "POST", body: JSON.stringify(payload) });
+        emailAccountNotice.textContent = `Created login account ${data.email}. Temporary password: ${data.temporary_password}. Status: ${data.mailbox_status}.`;
+        showToast("Staff account created using active email."); loadEmailAccounts();
+      } catch (err) { emailAccountNotice.textContent = err.message + " — sign in as admin@borigaram.ac.tz first."; showToast(err.message); }
+    }
+    async function loadEmailAccounts() {
+      try {
+        const rows = await apiFetch("/api/email-accounts");
+        emailAccountList.innerHTML = rows.map(a => `<div class="module"><div><strong>${a.email}</strong><p>${a.full_name} · ${a.role}</p><p class="muted">${a.created_at}</p></div><span class="pill ${a.mailbox_status === "created" ? "ok" : "warn"}">${a.mailbox_status}</span></div>`).join("") || '<p class="muted">No staff email accounts created yet.</p>';
+      } catch (err) { emailAccountList.innerHTML = `<p class="muted">${err.message}. Sign in as admin first.</p>`; }
+    }
+    const originalSignIn = signIn;
+    signIn = async function() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const backendUser = await backendLogin(username, password);
+      if (backendUser) { currentUser = { name: backendUser.full_name, role: backendUser.role, key: backendUser.username }; updateUserChip(); showSection("dashboard"); showToast("Signed in to backend successfully."); if (backendUser.role === "admin") loadEmailAccounts(); return; }
+      originalSignIn();
+    };
+
+    function init() {
+      buildNav();
+      renderFilters();
+      renderDashboard();
+      renderStudents();
+      renderMarksSelectors();
+      renderMarks();
+      renderFeePanel();
+      renderModules();
+      renderBoriso();
+      renderApplications();
+      renderAnnouncements();
+      buildPrompt();
+      setLoginType("student");
+      document.getElementById("loginType").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-type]");
+        if (btn) setLoginType(btn.dataset.type);
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
